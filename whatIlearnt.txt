@@ -1,0 +1,44 @@
+CSV
+
+when saving csv files don't use a space between the entries,
+the right way is:
+
+step,price
+1,100
+2,110
+3,105
+
+by using a space step, price this is saved as a column being " price" instead of "price" which will causes errors
+when accessing the data in python
+
+
+PRICE + RANDOMNESS
+
+when adding randomness to stop negative numbers you need a better way of adding price
+
+
+CMAKE
+
+I didnt even use CMAKE meaning that if the project grew then there would be issues with multiple files and how
+they run
+
+
+UNUSED INCLUDES
+
+I included <vector> even thought my final thing doesnt even use instead
+
+
+CHECK FILE IS OPENED
+
+use !file.is_open() so that no error is it cant open the file eg path invalid, no permissions, disk full
+
+
+STD::ENDL USE OR NOT USE
+
+if you are writing many files to a csv, dont use std::endl for every line as this means that for every single
+price, it gets flushed which means it is sent from memory to csv, which create overhead instead do:
+
+file << "..." << "\n"; this way it stays in memory and can send it all at once.
+
+you then dont ever need std::endl, as closing the file then flushes the stored up memory automatically, plus
+std::endl already adds "\n" anyway just also uses a flush.
