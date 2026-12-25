@@ -1,0 +1,22 @@
+name: Show latest attempt
+on:
+  push:
+    branches: ['attempt-*']
+
+permissions:
+  contents: read
+
+jobs:
+  set-default:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          latest=$(gh api "repos/$REPO/git/matching-refs/heads/attempt-" --jq '.[].ref' \
+            | sed 's#refs/heads/##' \
+            | grep -E '^attempt-[0-9]+$' \
+            | sort -t- -k2 -n \
+            | tail -1)
+          gh api -X PATCH "repos/$REPO" -f default_branch="$latest"
