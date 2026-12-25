@@ -1,0 +1,6 @@
+classes have capitals
+
+use enum for buy and sell becuase enum class is faster, and removes any potential error in typing
+
+when I didnt have the market buyers the final price plot was very volatile, up and down around the original value and didnt create a typical random walk
+but when i added the market buyers it create the typical stock price random walk
