@@ -75,12 +75,14 @@ int main() {
     std::ofstream file("prices.csv");
 
     file << "steps,bestBid,price,BestAsk" << "\n";
-    for (int i = 0; i < 100000; i++) {
+    for (int i = 0; i < 10000; i++) {
 
         std::uint64_t price = 10000;
         if (!orderEngine.orderBook.bids.empty() && !orderEngine.orderBook.bids.empty()) {
             std::uint64_t price = (std::prev(orderEngine.orderBook.bids.end())->first + orderEngine.orderBook.asks.begin()->first) / 2;
             file << i << "," << double(std::prev(orderEngine.orderBook.bids.end())->first) / 100 << "," << double(price) / 100 << "," << double(orderEngine.orderBook.asks.begin()->first) / 100 << "\n";
+        } else {
+            file << i << "," << price / 100 << "," << double(price) / 100 << "," << price / 100 << "\n";
         }
 
         double noise = normalDist(rng);
