@@ -1,4 +1,9 @@
-#include "main.h"
+#include "OrderEngine.h"
+
+#include <cstdint>
+#include <fstream>
+#include <iterator>
+#include <random>
 
 int main() {
 
@@ -15,7 +20,7 @@ int main() {
     for (int i = 0; i < 10000; i++) {
 
         std::uint64_t price = 10000;
-        if (!orderEngine.orderBook.bids.empty() && !orderEngine.orderBook.bids.empty()) {
+        if (!orderEngine.orderBook.bids.empty() && !orderEngine.orderBook.asks.empty()) {
             std::uint64_t price = (std::prev(orderEngine.orderBook.bids.end())->first + orderEngine.orderBook.asks.begin()->first) / 2;
             file << i << "," << double(std::prev(orderEngine.orderBook.bids.end())->first) / 100 << "," << double(price) / 100 << "," << double(orderEngine.orderBook.asks.begin()->first) / 100 << "\n";
         } else {

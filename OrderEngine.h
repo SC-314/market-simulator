@@ -1,12 +1,8 @@
-#include <cstdint>
-#include <map>
-#include <deque>
-#include <iterator>
-#include <iostream>
-#include <string>
-#include <fstream>
-#include <cmath>
+#pragma once
 
+#include <cstdint>
+#include <deque>
+#include <map>
 
 enum class Side {
     Buy,

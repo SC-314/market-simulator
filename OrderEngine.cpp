@@ -1,5 +1,9 @@
 #include "OrderEngine.h"
 
+#include <string>
+#include <iostream>
+#include <iterator>
+
 void OrderEngine::createOrder(std::uint64_t price, std::uint64_t quantity, Side side) {
     Order order;
     OrderEngine::ID += 1;
@@ -29,7 +33,7 @@ void OrderEngine::createOrder(std::uint64_t price, std::uint64_t quantity, Side 
         while (order.quantity > 0 && !orderBook.bids.empty() && std::prev(orderBook.bids.end())->first >= order.price) {
             if (std::prev(orderBook.bids.end())->second.front().quantity <= order.quantity) {
                 order.quantity -= std::prev(orderBook.bids.end())->second.front().quantity;
-                std::prev(orderBook.bids.end())->second.pop_back();
+                std::prev(orderBook.bids.end())->second.pop_front();
                 if (std::prev(orderBook.bids.end())->second.empty()) {
                     orderBook.bids.erase(std::prev(orderBook.bids.end())->first);
                 }
