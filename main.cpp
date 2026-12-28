@@ -1,5 +1,9 @@
 #include "main.h"
 
+void OrderEngine::order(std::uint64_t price, std::uint64_t quantity, Side side) {
+    
+}
+
 void OrderEngine::createOrder(std::uint64_t price, std::uint64_t quantity, Side side) {
     Order order;
     OrderEngine::ID += 1;
