@@ -1,0 +1,1 @@
+I want to add a time components that creates a csv of times and trades so that I can lose steps

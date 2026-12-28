@@ -2,7 +2,8 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 
-data = pd.read_csv("prices.csv", index_col="steps")['price'].iloc[2000:]
+data = pd.read_csv("prices.csv", index_col="steps")
+
 
 plt.plot(data)
 plt.savefig("plot.png")
