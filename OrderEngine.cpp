@@ -95,7 +95,6 @@ OrderReport OrderEngine::placeOrder(Order order) {
     return report;
 };
 
-
 std::optional<std::uint64_t> OrderEngine::bestBid() {
     if (!orderBook.bids.empty()) {
         return orderBook.bids.rbegin()->first;

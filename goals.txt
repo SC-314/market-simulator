@@ -1,1 +1,7 @@
 I want to add a time components that creates a csv of times and trades so that I can lose steps
+
+
+What i learnt:
+
+Cancelling an order in a deque :O(n), in a doubly linked list: O(1)
+also just turn each order into a node, instead of create a new classs for a container

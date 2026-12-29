@@ -5,6 +5,7 @@
 #include <map>
 #include <optional>
 #include <string>
+#include <unordered_map>
 
 enum class OrderType {
     Market,
@@ -20,6 +21,7 @@ enum class Status {
     Started,
     Ready,
     Complete,
+    Cancelled
 };
 
 
@@ -30,6 +32,7 @@ struct Order {
     std::uint64_t price;
     std::uint64_t quantity;
     OrderType type;
+    
 };
 
 struct OrderReport {
@@ -44,21 +47,27 @@ struct OrderBook {
 
 class OrderEngine {
 public:
-
-    std::uint64_t ID = 0;
     OrderBook orderBook;
 
     OrderReport order(Side side, OrderType type, std::uint64_t quantity, std::optional<std::uint64_t> price = std::nullopt);
 
-    std::uint64_t getID();
-
-    Order createOrder(Side side, OrderType type, std::uint64_t quantity, std::optional<std::uint64_t> price = std::nullopt);
-
-    OrderReport placeOrder(Order order);
+    OrderReport cancelOrder(std::uint64_t ID);
 
     void printOrderBook();
 
     std::optional<std::uint64_t> bestAsk();
 
     std::optional<std::uint64_t> bestBid();
+
+private:
+
+    std::uint64_t ID = 0;
+
+    std::unordered_map<std::uint64_t, Order> orders;
+
+    std::uint64_t getID();
+
+    Order createOrder(Side side, OrderType type, std::uint64_t quantity, std::optional<std::uint64_t> price = std::nullopt);
+
+    OrderReport placeOrder(Order order);
 };
