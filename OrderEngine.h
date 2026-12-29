@@ -1,7 +1,6 @@
 #pragma once
 
 #include <cstdint>
-#include <deque>
 #include <map>
 #include <optional>
 #include <string>
@@ -24,7 +23,6 @@ enum class Status {
     Cancelled
 };
 
-
 struct Order {
     std::uint64_t ID;
     Status status;
@@ -32,7 +30,13 @@ struct Order {
     std::uint64_t price;
     std::uint64_t quantity;
     OrderType type;
-    
+    Order* next = nullptr;
+    Order* prev = nullptr;
+};
+
+struct Orders {
+    Order* head = nullptr;
+    Order* tail = nullptr;
 };
 
 struct OrderReport {
@@ -41,17 +45,19 @@ struct OrderReport {
 };
 
 struct OrderBook {
-    std::map<std::uint64_t, std::deque<Order>> bids;
-    std::map<std::uint64_t, std::deque<Order>> asks;
+    std::map<std::uint64_t, Orders> bids;
+    std::map<std::uint64_t, Orders> asks;
 };
 
 class OrderEngine {
 public:
+    OrderEngine();
+    
     OrderBook orderBook;
 
     OrderReport order(Side side, OrderType type, std::uint64_t quantity, std::optional<std::uint64_t> price = std::nullopt);
 
-    OrderReport cancelOrder(std::uint64_t ID);
+    void cancelOrder(std::uint64_t ID);
 
     void printOrderBook();
 
@@ -59,15 +65,17 @@ public:
 
     std::optional<std::uint64_t> bestBid();
 
+    ~OrderEngine();
+
 private:
 
     std::uint64_t ID = 0;
 
-    std::unordered_map<std::uint64_t, Order> orders;
+    std::unordered_map<std::uint64_t, Order*> orders;
 
     std::uint64_t getID();
 
-    Order createOrder(Side side, OrderType type, std::uint64_t quantity, std::optional<std::uint64_t> price = std::nullopt);
+    Order* createOrder(Side side, OrderType type, std::uint64_t quantity, std::optional<std::uint64_t> price = std::nullopt);
 
-    OrderReport placeOrder(Order order);
+    OrderReport placeOrder(Order& order);
 };

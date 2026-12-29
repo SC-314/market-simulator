@@ -5,3 +5,16 @@ What i learnt:
 
 Cancelling an order in a deque :O(n), in a doubly linked list: O(1)
 also just turn each order into a node, instead of create a new classs for a container
+
+
+When I swapped from deque to linkedlist, I had to use pointer, so my create order function would create an order, then return the pointer
+except that would mean the class order would be destroyed by the end of the function and retrun the pointer to nothing, so instead
+I use new to create the pointer to a class order that stays even after the create order function ends,
+
+then inside functions as I input the order it would not work until I inputted the derefenced order with &order that way I would alatar the original
+order and could therefore altar the original pointers and stuff in that order
+
+
+
+making a pointer using new will mean that you will have memory leak unless you use delete when not needed or just use
+std::unique_pointer<type>

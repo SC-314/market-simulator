@@ -1,0 +1,3 @@
+/home/sam314/market simulator/attempt 5/build-debug/CMakeFiles/simulator.dir
+/home/sam314/market simulator/attempt 5/build-debug/CMakeFiles/edit_cache.dir
+/home/sam314/market simulator/attempt 5/build-debug/CMakeFiles/rebuild_cache.dir
